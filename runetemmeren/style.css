@@ -1,0 +1,1055 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Nunito', sans-serif, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji';
+    font-weight: 500;
+    background: #f4f9fd;
+    color: #1e2d3d;
+    display: flex;
+    flex-direction: column;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    body.switched {
+        transition: color 0.45s, background-color 0.45s;
+    }
+}
+
+/* Slim top navigation bar */
+.topBar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 14px;
+    min-height: 32px;
+    background: #dceefa;
+    border-bottom: 2px solid #b5d8f2;
+    z-index: 10;
+}
+
+.written-in-ink {
+    font-size: 8.8pt;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.04em;
+}
+
+#controls {
+    font-size: 9.5pt;
+    user-select: none;
+}
+
+#controls a {
+    cursor: pointer;
+}
+
+#controls [disabled] {
+    color: #93afc4;
+    cursor: default;
+}
+
+#controls > *:not(:last-child):after {
+    content: " | ";
+    color: #93afc4;
+}
+
+/* Pinned TOP panel with Trondheim Map + 3-Rune-Stone Party Belt */
+.topMapPanel {
+    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 6px 12px 7px;
+    background: linear-gradient(180deg, #dceefa 0%, #edf6fc 100%);
+    border-bottom: 2px solid #bedcf3;
+    z-index: 8;
+}
+
+.mapCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 720px;
+}
+
+.mapStage {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+    line-height: 0;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(15, 62, 104, 0.18);
+    border: 2.5px solid #ffffff;
+    overflow: hidden;
+}
+
+.mapStage img.worldMap {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 29vh;
+    max-height: 29dvh;
+    user-select: none;
+}
+
+/* Top-Left Mesterruner & Top-Right Inventory Map Overlays */
+.mapHud {
+    position: absolute;
+    top: 6px;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1.5px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 2px 8px rgba(15, 45, 74, 0.2);
+    line-height: 1.2;
+}
+
+.mapHudLeft {
+    left: 7px;
+}
+
+.mapHudRight {
+    right: 7px;
+}
+
+.runeBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 10.5pt;
+    background: #fff8dc;
+    border: 1.5px solid #f59e0b;
+    box-shadow: 0 1px 4px rgba(245, 158, 11, 0.35);
+    user-select: none;
+}
+
+.runeBadge.locked {
+    filter: grayscale(1);
+    opacity: 0.36;
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    box-shadow: none;
+}
+
+.runeBadge.crown:not(.locked) {
+    background: linear-gradient(135deg, #fef08a, #f59e0b);
+    border-color: #b45309;
+}
+
+.invPill {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 8.8pt;
+    font-weight: 600;
+    color: #163a59;
+    padding: 1px 4px;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.invPill.hidden {
+    display: none;
+}
+
+/* Encountered NPC & Local Trondheim Boss Tokens */
+.mapToken {
+    position: absolute;
+    transform: translate(-50%, -88%) scale(1);
+    z-index: 4;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.36));
+    cursor: pointer;
+}
+
+.mapToken.hidden {
+    opacity: 0;
+    transform: translate(-50%, -88%) scale(0);
+    pointer-events: none;
+}
+
+.bossCheck {
+    display: none;
+    position: absolute;
+    right: -3px;
+    top: -2px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #f59e0b;
+    border: 1.5px solid #ffffff;
+    color: #ffffff;
+    font-size: 8pt;
+    line-height: 12px;
+    text-align: center;
+    font-weight: 800;
+    z-index: 2;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.bossToken.defeated .bossCheck {
+    display: block;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .mapToken {
+        transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mapToken.popIn {
+        animation: tokenPopAppear 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .runeBadge.pulse {
+        animation: badgePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+}
+
+@keyframes tokenPopAppear {
+    0% { opacity: 0; transform: translate(-50%, -88%) scale(0) rotate(-12deg); }
+    65% { opacity: 1; transform: translate(-50%, -98%) scale(1.25) rotate(5deg); }
+    100% { opacity: 1; transform: translate(-50%, -88%) scale(1) rotate(0deg); }
+}
+
+@keyframes badgePop {
+    0% { transform: scale(0.6); }
+    60% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+
+/* Trondheim Runetemmer Hero Marker */
+.heroMarker {
+    position: absolute;
+    transform: translate(-50%, -88%) scale(1);
+    z-index: 6;
+    cursor: pointer;
+}
+
+.heroMarker.hidden {
+    opacity: 0;
+    transform: translate(-50%, -88%) scale(0);
+    pointer-events: none;
+}
+
+.heroSvg {
+    display: block;
+    width: 39px;
+    height: 42px;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.4));
+}
+
+.heroPulse {
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    width: 28px;
+    height: 10px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.92) 0%, rgba(56, 189, 248, 0.0) 75%);
+    pointer-events: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .heroMarker {
+        transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                    top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.35s ease,
+                    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .heroSvg {
+        animation: heroIdleBob 2.1s ease-in-out infinite;
+    }
+
+    .heroMarker.hopping .heroSvg {
+        animation: heroHop 0.55s ease-out;
+    }
+}
+
+@keyframes heroIdleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes heroHop {
+    0% { transform: translateY(0) scale(1); }
+    45% { transform: translateY(-12px) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+.mapFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 4px 4px 5px;
+    font-size: 9.4pt;
+}
+
+.mapLocation {
+    font-weight: 800;
+    color: #0e4f82;
+}
+
+.mapProgress {
+    font-weight: 800;
+    color: #8a5600;
+}
+
+.mapZoomLink {
+    font-size: 9pt;
+    font-weight: 700;
+}
+
+/* LIVE 3-RUNE-STONE PARTY BELT */
+.runePartyBar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+}
+
+.runeCard {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 2px solid #b9dbf5;
+    box-shadow: 0 2px 6px rgba(15, 62, 104, 0.08);
+    min-height: 56px;
+    overflow: hidden;
+    position: relative;
+}
+
+.runeCard.empty {
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.52);
+    border: 2px dashed #aacbe6;
+    box-shadow: none;
+    color: #6788a3;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 8.8pt;
+}
+
+.runeCard.activeSlot {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25), 0 3px 9px rgba(245, 158, 11, 0.22);
+}
+
+.runeCard.fainted {
+    opacity: 0.56;
+    filter: saturate(0.45);
+}
+
+.runeIconWrap {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f7fd;
+    border: 1.5px solid rgba(15, 62, 104, 0.12);
+}
+
+.runeIconWrap svg {
+    display: block;
+    width: 32px;
+    height: 32px;
+}
+
+.runeInfo {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.runeTopRow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+}
+
+.runeName {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 9.4pt;
+    font-weight: 600;
+    color: #103759;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.runeStars {
+    flex: 0 0 auto;
+    font-size: 7pt;
+    letter-spacing: -1px;
+    color: #d97706;
+}
+
+.hpTrack {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #e2ecf5;
+    overflow: hidden;
+}
+
+.hpFill {
+    height: 100%;
+    border-radius: 999px;
+    background: #22c55e;
+    transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.hpFill.mid {
+    background: #f59e0b;
+}
+
+.hpFill.low {
+    background: #ef4444;
+}
+
+.runeMetaRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 7.8pt;
+    font-weight: 800;
+    color: #466885;
+    white-space: nowrap;
+}
+
+.runeEvoTag {
+    color: #7c4a00;
+}
+
+.runeEvoTag.ready {
+    color: #b45309;
+    background: #fef3c7;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .runeCard.evolvedPop {
+        animation: cardEvoFlash 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+}
+
+@keyframes cardEvoFlash {
+    0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.8); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(251, 191, 36, 0); }
+    100% { transform: scale(1); }
+}
+
+/* Scrollable story section underneath the top map & party belt */
+.outerContainer {
+    flex: 1 1 auto;
+    position: relative;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    background: #f4f9fd;
+}
+
+.container {
+    display: block;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 24px 30vh;
+}
+
+h1,
+h2 {
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 23pt;
+    color: #0e4f82;
+    margin-bottom: 3px;
+}
+
+h2 {
+    font-size: 12pt;
+    font-weight: 500;
+    color: #527694;
+}
+
+.header {
+    padding-top: 0.3em;
+    padding-bottom: 1em;
+}
+
+/* Hero name entry card */
+.namePrompt {
+    margin: 0.4em auto 1.5em;
+    padding: 18px 20px;
+    max-width: 460px;
+    background: #ffffff;
+    border: 3px solid #7ec6f7;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(18, 88, 143, 0.1);
+}
+
+.namePromptLabel {
+    display: block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15pt;
+    font-weight: 600;
+    color: #0e4f82;
+    margin-bottom: 12px;
+}
+
+.namePromptRow {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nameInput {
+    flex: 1 1 190px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13.5pt;
+    font-weight: 700;
+    padding: 9px 14px;
+    border: 2px solid #8ecaf5;
+    border-radius: 10px;
+    background: #f7fcff;
+    color: #143a59;
+    outline: none;
+}
+
+.nameInput:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.22);
+}
+
+.nameSubmitBtn {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13pt;
+    font-weight: 600;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #0284c7;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.nameSubmitBtn:hover {
+    background: #0369a1;
+}
+
+/* Clear, comfortable typography for a 9-year-old reader */
+p {
+    font-size: 13.2pt;
+    color: #1f3040;
+    line-height: 1.62em;
+}
+
+a {
+    font-weight: 800;
+    color: #0369a1;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #075985;
+}
+
+strong {
+    color: #0d385c;
+    font-weight: 800;
+}
+
+.container .hide {
+    opacity: 0.0;
+}
+
+.container .invisible {
+    display: none;
+}
+
+.container > * {
+    opacity: 1.0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .container > * {
+        transition: opacity 0.5s;
+    }
+}
+
+/* Dim already-read paragraphs from previous turns so new text stands out immediately */
+.container .read-past:not(.hide) {
+    opacity: 0.44;
+}
+
+.container p.read-past:not(.hide):hover {
+    opacity: 0.84;
+}
+
+/* Active turn marker separating already-read text from new text */
+.turnDivider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.2em 0 0.95em;
+    user-select: none;
+}
+
+.turnDividerLine {
+    flex: 1 1 auto;
+    height: 2px;
+    background: #b8daf5;
+    border-radius: 2px;
+}
+
+.turnDivider.current .turnDividerLine {
+    height: 2.5px;
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), #f59e0b, rgba(245, 158, 11, 0.15));
+}
+
+.turnDividerBadge {
+    flex: 0 1 auto;
+    max-width: 84%;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 10pt;
+    font-weight: 600;
+    padding: 4px 13px;
+    border-radius: 999px;
+    background: #e5f2fc;
+    border: 2px solid #a8d2f4;
+    color: #3a668a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.turnDivider.current .turnDividerBadge {
+    background: #fff7d6;
+    border-color: #f59e0b;
+    color: #7c4800;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.22);
+}
+
+.choice {
+    text-align: center;
+    line-height: 1.45em;
+    margin: 0.52em 0;
+}
+
+:not(.choice) + .choice {
+    padding-top: 0.55em;
+}
+
+.choice a,
+.choice span {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13pt;
+    font-weight: 600;
+    display: inline-block;
+    padding: 8px 17px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    border: 2px solid #7dd3fc;
+    color: #0c4a6e;
+}
+
+.choice a:hover {
+    background: #bae6fd;
+    border-color: #38bdf8;
+    transform: translateY(-1px);
+}
+
+/* Distinct Trondheim character & local boss speaker colors */
+p.speaker-renato,
+p.speaker-butikk,
+p.speaker-ordforer,
+p.speaker-sverre,
+p.speaker-munk,
+p.speaker-troll,
+p.speaker-erke {
+    font-weight: 700;
+    padding: 7px 14px;
+    border-left: 4px solid currentColor;
+    border-radius: 0 10px 10px 0;
+}
+
+p.speaker-renato {
+    color: #0b5cab;
+    background: rgba(14, 116, 194, 0.1);
+}
+
+p.speaker-butikk {
+    color: #9a5200;
+    border-left-color: #ea8c15;
+    background: rgba(245, 158, 11, 0.12);
+}
+
+p.speaker-ordforer {
+    color: #9c1458;
+    background: rgba(219, 39, 119, 0.1);
+}
+
+p.speaker-sverre {
+    color: #a11b1b;
+    background: rgba(220, 38, 38, 0.1);
+}
+
+p.speaker-munk {
+    color: #006c67;
+    background: rgba(13, 148, 136, 0.11);
+}
+
+p.speaker-troll {
+    color: #2f5b1e;
+    background: rgba(77, 124, 15, 0.12);
+}
+
+p.speaker-erke {
+    color: #5b21b6;
+    background: rgba(124, 58, 237, 0.11);
+}
+
+/* Dark theme */
+body.dark {
+    background: #0f1b29;
+    color: #e2edf8;
+}
+
+.dark .topBar {
+    background: #132336;
+    border-bottom-color: #233b56;
+}
+
+.dark .topMapPanel {
+    background: linear-gradient(180deg, #132336 0%, #172b42 100%);
+    border-bottom-color: #25405e;
+}
+
+.dark .mapStage {
+    border-color: #2d4c6e;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.5);
+}
+
+.dark .mapHud {
+    background: rgba(15, 27, 41, 0.84);
+    border-color: rgba(86, 133, 179, 0.5);
+}
+
+.dark .runeBadge.locked {
+    background: #1e293b;
+    border-color: #475569;
+}
+
+.dark .invPill {
+    color: #e0f2fe;
+}
+
+.dark .mapLocation {
+    color: #7dd3fc;
+}
+
+.dark .mapProgress {
+    color: #fcd34d;
+}
+
+.dark .runeCard {
+    background: #16293e;
+    border-color: #2c4a6b;
+}
+
+.dark .runeCard.empty {
+    background: rgba(22, 41, 62, 0.55);
+    border-color: #2b4766;
+    color: #7a9ab8;
+}
+
+.dark .runeCard.activeSlot {
+    border-color: #fbbf24;
+}
+
+.dark .runeIconWrap {
+    background: #0f1e2e;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .runeName {
+    color: #e0f2fe;
+}
+
+.dark .runeStars {
+    color: #fbbf24;
+}
+
+.dark .hpTrack {
+    background: #0c1724;
+}
+
+.dark .runeMetaRow {
+    color: #9cc0df;
+}
+
+.dark .runeEvoTag {
+    color: #fcd34d;
+}
+
+.dark .runeEvoTag.ready {
+    background: rgba(245, 158, 11, 0.25);
+    color: #fde68a;
+}
+
+.dark .outerContainer {
+    background: #0f1b29;
+}
+
+.dark h1 {
+    color: #7dd3fc;
+}
+
+.dark h2 {
+    color: #8eb2d1;
+}
+
+.dark .namePrompt {
+    background: #16293e;
+    border-color: #3882bc;
+}
+
+.dark .namePromptLabel {
+    color: #7dd3fc;
+}
+
+.dark .nameInput {
+    background: #0f1b29;
+    border-color: #3882bc;
+    color: #f0f9ff;
+}
+
+.dark p {
+    color: #dce9f5;
+}
+
+.dark a {
+    color: #7dd3fc;
+}
+
+.dark strong {
+    color: #bae6fd;
+}
+
+.dark #controls [disabled],
+.dark #controls > *:not(:last-child):after {
+    color: #4f6d8a;
+}
+
+.dark .turnDividerLine {
+    background: #274463;
+}
+
+.dark .turnDividerBadge {
+    background: #182e45;
+    border-color: #2f5378;
+    color: #93badb;
+}
+
+.dark .turnDivider.current .turnDividerBadge {
+    background: #3b2806;
+    border-color: #fbbf24;
+    color: #fde68a;
+}
+
+.dark .choice a,
+.dark .choice span {
+    background: #17304a;
+    border-color: #366996;
+    color: #bae6fd;
+}
+
+.dark .choice a:hover {
+    background: #204263;
+    border-color: #7dd3fc;
+}
+
+.dark p.speaker-renato {
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, 0.13);
+}
+
+.dark p.speaker-butikk {
+    color: #fcd34d;
+    border-left-color: #fbbf24;
+    background: rgba(251, 191, 36, 0.13);
+}
+
+.dark p.speaker-ordforer {
+    color: #f9a8d4;
+    background: rgba(244, 114, 182, 0.13);
+}
+
+.dark p.speaker-sverre {
+    color: #fca5a5;
+    background: rgba(248, 113, 113, 0.13);
+}
+
+.dark p.speaker-munk {
+    color: #5eead4;
+    background: rgba(45, 212, 191, 0.13);
+}
+
+.dark p.speaker-troll {
+    color: #bef264;
+    background: rgba(163, 230, 53, 0.13);
+}
+
+.dark p.speaker-erke {
+    color: #d8b4fe;
+    background: rgba(192, 132, 252, 0.14);
+}
+
+/* Mobile responsive optimizations */
+@media screen and (max-width: 640px) {
+    .topMapPanel {
+        padding: 4px 7px 6px;
+    }
+
+    .mapStage img.worldMap {
+        max-height: 22vh;
+        max-height: 22dvh;
+    }
+
+    .mapHud {
+        top: 4px;
+        padding: 2px 5px;
+        gap: 3px;
+    }
+
+    .runeBadge {
+        width: 19px;
+        height: 19px;
+        font-size: 9pt;
+    }
+
+    .invPill {
+        font-size: 8pt;
+        padding: 1px 2px;
+    }
+
+    .heroSvg {
+        width: 31px;
+        height: 34px;
+    }
+
+    .mapToken svg {
+        width: 26px;
+        height: 29px;
+    }
+
+    .mapFooter {
+        font-size: 8.5pt;
+        padding: 3px 2px 4px;
+    }
+
+    .runePartyBar {
+        gap: 4px;
+    }
+
+    .runeCard {
+        padding: 4px 5px;
+        gap: 5px;
+        min-height: 50px;
+        border-radius: 8px;
+    }
+
+    .runeCard.empty {
+        font-size: 8pt;
+    }
+
+    .runeIconWrap {
+        flex: 0 0 28px;
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+    }
+
+    .runeIconWrap svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .runeName {
+        font-size: 8.3pt;
+    }
+
+    .runeStars {
+        font-size: 6.2pt;
+    }
+
+    .hpTrack {
+        height: 5px;
+    }
+
+    .runeMetaRow {
+        font-size: 7pt;
+    }
+
+    .container {
+        padding: 12px 15px 38vh;
+    }
+
+    h1 {
+        font-size: 18.5pt;
+    }
+
+    p {
+        font-size: 12.6pt;
+    }
+
+    .choice a,
+    .choice span {
+        font-size: 12.2pt;
+        padding: 8px 14px;
+    }
+}
