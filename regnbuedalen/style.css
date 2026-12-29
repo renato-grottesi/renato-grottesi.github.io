@@ -1,0 +1,818 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Nunito', sans-serif, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji';
+    font-weight: 500;
+    background: #f5fbff;
+    color: #1f2d3d;
+    display: flex;
+    flex-direction: column;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    body.switched {
+        transition: color 0.5s, background-color 0.5s;
+    }
+}
+
+/* Slim top navigation bar */
+.topBar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 16px;
+    min-height: 34px;
+    background: #e1f3fe;
+    border-bottom: 2px solid #b8dff8;
+    z-index: 10;
+}
+
+.written-in-ink {
+    font-size: 9pt;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.04em;
+}
+
+#controls {
+    font-size: 9.5pt;
+    user-select: none;
+}
+
+#controls a {
+    cursor: pointer;
+}
+
+#controls [disabled] {
+    color: #9ab5c9;
+    cursor: default;
+}
+
+#controls > *:not(:last-child):after {
+    content: " | ";
+    color: #9ab5c9;
+}
+
+/* Pinned TOP map panel (always visible on top!) */
+.topMapPanel {
+    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 8px 14px 6px;
+    background: linear-gradient(180deg, #e1f3fe 0%, #eff9ff 100%);
+    border-bottom: 2px solid #c3e4fa;
+    z-index: 8;
+}
+
+.mapCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+}
+
+.mapStage {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+    line-height: 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(19, 75, 122, 0.18);
+    border: 3px solid #ffffff;
+    overflow: hidden;
+}
+
+.mapStage img.worldMap {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 36vh;
+    max-height: 36dvh;
+    user-select: none;
+}
+
+/* Top-Left Hearts & Top-Right Treasure Chests Map HUD */
+.mapHud {
+    position: absolute;
+    top: 7px;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 8px rgba(15, 45, 74, 0.2);
+}
+
+.mapHudLeft {
+    left: 8px;
+}
+
+.mapHudRight {
+    right: 8px;
+}
+
+.hudHeart,
+.hudChest {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+}
+
+.hudHeart svg,
+.hudChest svg {
+    display: block;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
+}
+
+.hudHeart.full .heartBody {
+    fill: #ff2957;
+    stroke: #7c0a24;
+}
+
+.hudHeart.empty {
+    opacity: 0.55;
+}
+
+.hudHeart.empty .heartBody {
+    fill: #cbd5e1;
+    stroke: #475569;
+}
+
+.hudHeart.empty .heartShine {
+    display: none;
+}
+
+.hudChest.closed .chestOpenSvg {
+    display: none;
+}
+
+.hudChest.closed .chestClosedSvg {
+    display: block;
+    opacity: 0.88;
+}
+
+.hudChest.open .chestClosedSvg {
+    display: none;
+}
+
+.hudChest.open .chestOpenSvg {
+    display: block;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .hudHeart.pulse svg,
+    .hudChest.pulse svg {
+        animation: hudIconBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+}
+
+@keyframes hudIconBounce {
+    0% { transform: scale(0.7); }
+    60% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Encountered NPC & Chest tokens that pop onto the map! */
+.mapToken {
+    position: absolute;
+    transform: translate(-50%, -88%) scale(1);
+    z-index: 4;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    cursor: pointer;
+}
+
+.mapToken.hidden {
+    opacity: 0;
+    transform: translate(-50%, -88%) scale(0);
+    pointer-events: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .mapToken {
+        transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mapToken.popIn {
+        animation: tokenPopAppear 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+}
+
+@keyframes tokenPopAppear {
+    0% { opacity: 0; transform: translate(-50%, -88%) scale(0) rotate(-12deg); }
+    65% { opacity: 1; transform: translate(-50%, -98%) scale(1.28) rotate(5deg); }
+    100% { opacity: 1; transform: translate(-50%, -88%) scale(1) rotate(0deg); }
+}
+
+/* Hero & Tassen Duo Marker */
+.heroMarker {
+    position: absolute;
+    transform: translate(-50%, -88%) scale(1);
+    z-index: 6;
+    cursor: pointer;
+}
+
+.heroMarker.hidden {
+    opacity: 0;
+    transform: translate(-50%, -88%) scale(0);
+    pointer-events: none;
+}
+
+.heroSvg {
+    display: block;
+    width: 54px;
+    height: 41px;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.38));
+}
+
+.heroPulse {
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    width: 36px;
+    height: 11px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 230, 70, 0.9) 0%, rgba(255, 200, 0, 0.0) 75%);
+    pointer-events: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .heroMarker {
+        transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                    top 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.35s ease,
+                    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .heroSvg {
+        animation: heroIdleBob 2.1s ease-in-out infinite;
+    }
+
+    .heroMarker.hopping .heroSvg {
+        animation: heroHop 0.55s ease-out;
+    }
+}
+
+@keyframes heroIdleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes heroHop {
+    0% { transform: translateY(0) scale(1); }
+    45% { transform: translateY(-12px) scale(1.1); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+.mapFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    padding: 5px 6px 0;
+    font-size: 10pt;
+}
+
+.mapLocation {
+    font-weight: 800;
+    color: #12588f;
+}
+
+.mapProgress {
+    font-weight: 800;
+    color: #8a5600;
+}
+
+.mapZoomLink {
+    font-size: 9.5pt;
+    font-weight: 700;
+}
+
+/* Scrollable story section underneath the top map */
+.outerContainer {
+    flex: 1 1 auto;
+    position: relative;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    background: #f5fbff;
+}
+
+.container {
+    display: block;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 18px 26px 28vh;
+}
+
+h1,
+h2 {
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 25pt;
+    color: #12588f;
+    margin-bottom: 4px;
+}
+
+h2 {
+    font-size: 13pt;
+    font-weight: 500;
+    color: #567b99;
+}
+
+.header {
+    padding-top: 0.4em;
+    padding-bottom: 1.2em;
+}
+
+/* Kid-friendly hero name entry card */
+.namePrompt {
+    margin: 0.4em auto 1.6em;
+    padding: 20px 22px;
+    max-width: 460px;
+    background: #ffffff;
+    border: 3px solid #7ec6f7;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(18, 88, 143, 0.1);
+}
+
+.namePromptLabel {
+    display: block;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 16pt;
+    font-weight: 600;
+    color: #12588f;
+    margin-bottom: 12px;
+}
+
+.namePromptRow {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nameInput {
+    flex: 1 1 190px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14pt;
+    font-weight: 700;
+    padding: 10px 14px;
+    border: 2px solid #8ecaf5;
+    border-radius: 10px;
+    background: #f7fcff;
+    color: #143a59;
+    outline: none;
+}
+
+.nameInput:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.22);
+}
+
+.nameSubmitBtn {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13.5pt;
+    font-weight: 600;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #1e88e5;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.nameSubmitBtn:hover {
+    background: #1565c0;
+}
+
+/* Large, clear typography for a 6-year-old early reader */
+p {
+    font-size: 14.5pt;
+    color: #213242;
+    line-height: 1.65em;
+}
+
+a {
+    font-weight: 800;
+    color: #1565c0;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #0b3c78;
+}
+
+strong {
+    color: #0e385c;
+    font-weight: 800;
+}
+
+.container .hide {
+    opacity: 0.0;
+}
+
+.container .invisible {
+    display: none;
+}
+
+.container > * {
+    opacity: 1.0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .container > * {
+        transition: opacity 0.55s;
+    }
+}
+
+/* Dim already-read paragraphs from previous turns so new text stands out immediately */
+.container .read-past:not(.hide) {
+    opacity: 0.44;
+}
+
+.container p.read-past:not(.hide):hover {
+    opacity: 0.82;
+}
+
+/* Active turn marker separating already-read text from new text */
+.turnDivider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.3em 0 1em;
+    user-select: none;
+}
+
+.turnDividerLine {
+    flex: 1 1 auto;
+    height: 2px;
+    background: #b9dcf7;
+    border-radius: 2px;
+}
+
+.turnDivider.current .turnDividerLine {
+    height: 2.5px;
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.15), #f59e0b, rgba(245, 158, 11, 0.15));
+}
+
+.turnDividerBadge {
+    flex: 0 1 auto;
+    max-width: 84%;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 10.5pt;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #e6f3fc;
+    border: 2px solid #a9d3f5;
+    color: #3d688c;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.turnDivider.current .turnDividerBadge {
+    background: #fff7d6;
+    border-color: #f59e0b;
+    color: #7c4800;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.22);
+}
+
+.choice {
+    text-align: center;
+    line-height: 1.5em;
+    margin: 0.6em 0;
+}
+
+:not(.choice) + .choice {
+    padding-top: 0.7em;
+}
+
+.choice a,
+.choice span {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15pt;
+    font-weight: 600;
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #e3f2fd;
+    border: 2px solid #90caf9;
+    color: #0d47a1;
+}
+
+.choice a:hover {
+    background: #bbdefb;
+    border-color: #42a5f5;
+    transform: translateY(-1px);
+}
+
+/* Distinct Regnbuedalen speaker colors */
+p.speaker-helt:not(.choice),
+p.speaker-tassen,
+p.speaker-klink,
+p.speaker-karamella,
+p.speaker-skjelett,
+p.speaker-pingvin,
+p.speaker-kongfrost {
+    font-weight: 700;
+    padding: 7px 14px;
+    border-left: 4px solid currentColor;
+    border-radius: 0 10px 10px 0;
+}
+
+p.speaker-helt:not(.choice) {
+    color: #0d5db8;
+    background: rgba(21, 101, 192, 0.09);
+}
+
+.choice.speaker-helt a {
+    background: #e8f5e9;
+    border-color: #66bb6a;
+    color: #1b5e20;
+}
+
+.choice.speaker-helt a:hover {
+    background: #c8e6c9;
+}
+
+p.speaker-tassen {
+    color: #a65600;
+    border-left-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.13);
+}
+
+p.speaker-klink {
+    color: #007364;
+    background: rgba(0, 137, 123, 0.1);
+}
+
+p.speaker-karamella {
+    color: #bd175a;
+    background: rgba(233, 30, 99, 0.1);
+}
+
+p.speaker-skjelett {
+    color: #542fa3;
+    background: rgba(103, 58, 183, 0.1);
+}
+
+p.speaker-pingvin {
+    color: #26368f;
+    background: rgba(57, 73, 171, 0.1);
+}
+
+p.speaker-kongfrost {
+    color: #026aa7;
+    background: rgba(3, 169, 244, 0.12);
+}
+
+/* Mobile scaling for top map */
+@media screen and (max-width: 680px) {
+    .topBar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 12px;
+        padding: 5px 8px;
+    }
+
+    .mapStage img.worldMap {
+        max-height: 26vh;
+        max-height: 26dvh;
+    }
+
+    .heroSvg {
+        width: 40px;
+        height: 31px;
+    }
+
+    .mapToken svg {
+        width: 24px;
+        height: auto;
+    }
+
+    .mapHud {
+        top: 5px;
+        gap: 2px;
+        padding: 3px 6px;
+    }
+
+    .mapHudLeft {
+        left: 5px;
+    }
+
+    .mapHudRight {
+        right: 5px;
+    }
+
+    .hudHeart svg {
+        width: 19px;
+        height: 18px;
+    }
+
+    .hudChest svg {
+        width: 21px;
+        height: 20px;
+    }
+
+    .mapFooter {
+        font-size: 8.8pt;
+        gap: 8px;
+    }
+
+    .container {
+        padding: 14px 16px 38vh;
+    }
+
+    h1 {
+        font-size: 19pt;
+    }
+
+    p {
+        font-size: 13.5pt;
+    }
+
+    .choice a {
+        font-size: 13.5pt;
+        padding: 7px 15px;
+    }
+}
+
+/* Dark Theme */
+body.dark {
+    background: #111822;
+    color: #e6eff8;
+}
+
+.dark .topBar {
+    background: #16202e;
+    border-bottom-color: #26364d;
+}
+
+.dark .topMapPanel {
+    background: linear-gradient(180deg, #16202e 0%, #131b27 100%);
+    border-bottom-color: #26364d;
+}
+
+.dark .mapStage {
+    border-color: #385170;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55);
+}
+
+.dark .mapHud {
+    background: rgba(20, 30, 44, 0.8);
+    border-color: rgba(130, 202, 255, 0.35);
+}
+
+.dark .mapLocation {
+    color: #7cc6ff;
+}
+
+.dark .mapProgress {
+    color: #ffd56b;
+}
+
+.dark .outerContainer {
+    background: #111822;
+}
+
+.dark h1 {
+    color: #82caff;
+}
+
+.dark h2 {
+    color: #8ca6c2;
+}
+
+.dark .namePrompt {
+    background: #182332;
+    border-color: #355880;
+}
+
+.dark .namePromptLabel {
+    color: #82caff;
+}
+
+.dark .nameInput {
+    background: #0f1620;
+    border-color: #385980;
+    color: #eef6ff;
+}
+
+.dark p {
+    color: #dde8f3;
+}
+
+.dark a {
+    color: #6ab8ff;
+}
+
+.dark strong {
+    color: #ffffff;
+}
+
+.dark .choice a {
+    background: #1a2b40;
+    border-color: #3b6998;
+    color: #8eccff;
+}
+
+.dark .choice a:hover {
+    background: #233b57;
+}
+
+.dark .turnDividerLine {
+    background: #26384d;
+}
+
+.dark .turnDivider.current .turnDividerLine {
+    background: linear-gradient(90deg, rgba(255, 194, 87, 0.12), #ffb300, rgba(255, 194, 87, 0.12));
+}
+
+.dark .turnDividerBadge {
+    background: #182332;
+    border-color: #2e4561;
+    color: #829cb8;
+}
+
+.dark .turnDivider.current .turnDividerBadge {
+    background: #2e2412;
+    border-color: #ffb300;
+    color: #ffe08a;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.dark p.speaker-helt:not(.choice) {
+    color: #72beff;
+    background: rgba(114, 190, 255, 0.12);
+}
+
+.dark .choice.speaker-helt a {
+    background: #193323;
+    border-color: #4caf50;
+    color: #8be896;
+}
+
+.dark p.speaker-tassen {
+    color: #ffc257;
+    border-left-color: #ffb300;
+    background: rgba(255, 194, 87, 0.12);
+}
+
+.dark p.speaker-klink {
+    color: #5ee2cb;
+    background: rgba(94, 226, 203, 0.11);
+}
+
+.dark p.speaker-karamella {
+    color: #ff8ab8;
+    background: rgba(255, 138, 184, 0.12);
+}
+
+.dark p.speaker-skjelett {
+    color: #c5aeff;
+    background: rgba(197, 174, 255, 0.12);
+}
+
+.dark p.speaker-pingvin {
+    color: #a8b6ff;
+    background: rgba(168, 182, 255, 0.12);
+}
+
+.dark p.speaker-kongfrost {
+    color: #62d4ff;
+    background: rgba(98, 212, 255, 0.13);
+}

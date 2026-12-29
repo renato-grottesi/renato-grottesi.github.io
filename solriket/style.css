@@ -1,0 +1,728 @@
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,600,700|Quattrocento:700');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji';
+    font-weight: 400;
+    background: #faf6ee;
+    color: #2f2a24;
+    display: flex;
+    flex-direction: column;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    body.switched {
+        transition: color 0.5s, background-color 0.5s;
+    }
+}
+
+/* Top navigation / controls bar */
+.topBar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 16px;
+    min-height: 36px;
+    background: #f3ece0;
+    border-bottom: 1px solid #dfd3be;
+    z-index: 10;
+}
+
+.written-in-ink {
+    font-size: 9pt;
+    font-family: sans-serif;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.04em;
+}
+
+#controls {
+    font-size: 9.5pt;
+    user-select: none;
+}
+
+#controls a {
+    cursor: pointer;
+}
+
+#controls [disabled] {
+    color: #b8afa0;
+    cursor: default;
+}
+
+#controls > *:not(:last-child):after {
+    content: " | ";
+    color: #b8afa0;
+}
+
+/* Main split layout: Map always visible + scrollable story */
+.gameLayout {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: row;
+    min-height: 0;
+    width: 100%;
+}
+
+/* Left sticky/always-visible map column */
+.mapPanel {
+    flex: 0 0 53%;
+    max-width: 56%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 18px;
+    background: #f3ece0;
+    border-right: 1px solid #dfd3be;
+    min-height: 0;
+}
+
+.mapCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.mapStage {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+    line-height: 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(58, 40, 16, 0.18);
+    border: 2px solid #c9b38c;
+    overflow: hidden;
+}
+
+.mapStage img.worldMap {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 110px);
+    user-select: none;
+}
+
+/* Hero marker */
+.heroMarker {
+    position: absolute;
+    transform: translate(-50%, -88%);
+    pointer-events: auto;
+    z-index: 5;
+    cursor: pointer;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .heroMarker {
+        transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                    top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .heroSvg {
+        animation: heroIdleBob 2.2s ease-in-out infinite;
+    }
+
+    .heroMarker.hopping .heroSvg {
+        animation: heroHop 0.55s ease-out;
+    }
+}
+
+.heroSvg {
+    display: block;
+    width: 40px;
+    height: 47px;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.38));
+}
+
+.heroPulse {
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 24px;
+    height: 10px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 223, 89, 0.85) 0%, rgba(255, 196, 0, 0.0) 75%);
+    pointer-events: none;
+}
+
+@keyframes heroIdleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes heroHop {
+    0% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-11px) scale(1.08); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+.mapFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 4px 0;
+    font-size: 10pt;
+}
+
+.mapLocation {
+    font-weight: 700;
+    color: #5a3e1b;
+}
+
+.mapZoomLink {
+    font-size: 9.5pt;
+    font-weight: 600;
+}
+
+/* Right scrollable story pane */
+.outerContainer {
+    flex: 1 1 47%;
+    position: relative;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    background: #faf6ee;
+}
+
+.container {
+    display: block;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 28px 28vh;
+    background: transparent;
+}
+
+h1,
+h2 {
+    text-align: center;
+    font-family: "Quattrocento", Georgia, 'Times New Roman', Times, serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 26pt;
+    margin-bottom: 6px;
+    color: #2c2217;
+}
+
+h2 {
+    font-size: 13pt;
+    font-style: italic;
+    font-family: sans-serif;
+    font-weight: 400;
+    color: #8c7b65;
+}
+
+.header {
+    padding-top: 1.2em;
+    padding-bottom: 2em;
+}
+
+/* Hero name entry card at start of game */
+.namePrompt {
+    margin: 0.5em auto 2em;
+    padding: 22px 24px;
+    max-width: 440px;
+    background: #f3ece0;
+    border: 2px solid #d5c29f;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(58, 40, 16, 0.08);
+}
+
+.namePromptLabel {
+    display: block;
+    font-family: "Quattrocento", Georgia, serif;
+    font-size: 15pt;
+    font-weight: 700;
+    color: #2c2217;
+    margin-bottom: 14px;
+}
+
+.namePromptRow {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nameInput {
+    flex: 1 1 190px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 13pt;
+    padding: 9px 13px;
+    border: 1.5px solid #bfa77f;
+    border-radius: 8px;
+    background: #fffdf9;
+    color: #2c2217;
+    outline: none;
+}
+
+.nameInput:focus {
+    border-color: #a86818;
+    box-shadow: 0 0 0 3px rgba(168, 104, 24, 0.18);
+}
+
+.nameSubmitBtn {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 12.5pt;
+    font-weight: 700;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #a86818;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.nameSubmitBtn:hover {
+    background: #885210;
+}
+
+.byline {
+    font-style: italic;
+}
+
+p {
+    font-size: 13.5pt;
+    color: #3a332a;
+    line-height: 1.7em;
+}
+
+a {
+    font-weight: 700;
+    color: #a86818;
+    font-family: sans-serif, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji';
+    text-decoration: none;
+}
+
+a:hover {
+    color: #5c3405;
+}
+
+.unclickable {
+    font-weight: 700;
+    color: #7c684d;
+    font-family: sans-serif;
+    cursor: not-allowed;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    a {
+        transition: color 0.3s;
+    }
+    a:hover {
+        transition: color 0.1s;
+    }
+}
+
+strong {
+    color: #1e1912;
+    font-weight: bold;
+}
+
+img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+.container .hide {
+    opacity: 0.0;
+}
+
+.container .invisible {
+    display: none;
+}
+
+.container > * {
+    opacity: 1.0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .container > * {
+        transition: opacity 0.55s;
+    }
+}
+
+/* Dim already-read paragraphs from previous turns so new text stands out immediately */
+.container .read-past:not(.hide) {
+    opacity: 0.44;
+}
+
+.container p.read-past:not(.hide):hover {
+    opacity: 0.82;
+}
+
+/* Active turn marker separating already-read text from new text */
+.turnDivider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.35em 0 1.05em;
+    user-select: none;
+}
+
+.turnDividerLine {
+    flex: 1 1 auto;
+    height: 1.5px;
+    background: #d8c39e;
+}
+
+.turnDivider.current .turnDividerLine {
+    height: 2px;
+    background: linear-gradient(90deg, rgba(168, 104, 24, 0.15), #c78628, rgba(168, 104, 24, 0.15));
+}
+
+.turnDividerBadge {
+    flex: 0 1 auto;
+    max-width: 82%;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 9.5pt;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: #efe5d4;
+    border: 1.5px solid #cbb48e;
+    color: #6b5331;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.turnDivider.current .turnDividerBadge {
+    background: #fff6e0;
+    border-color: #c78628;
+    color: #7a4804;
+    box-shadow: 0 2px 8px rgba(168, 104, 24, 0.16);
+}
+
+.choice {
+    text-align: center;
+    line-height: 1.65em;
+    margin: 0.55em 0;
+}
+
+:not(.choice) + .choice {
+    padding-top: 0.8em;
+}
+
+.choice a,
+.choice span {
+    font-size: 14pt;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 6px;
+}
+
+.choice a:hover {
+    background: rgba(185, 124, 44, 0.12);
+}
+
+.end {
+    text-align: center;
+    font-weight: bold;
+    color: #2c2217;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+/* Distinct colors & speech styling for each speaker */
+p.speaker-oliver:not(.choice),
+p.speaker-renato,
+p.speaker-matbutikk,
+p.speaker-vapenhus,
+p.speaker-klesbutikk,
+p.speaker-morok,
+p.speaker-aurora {
+    font-weight: 600;
+    padding: 6px 12px;
+    border-left: 3.5px solid currentColor;
+    border-radius: 0 6px 6px 0;
+}
+
+p.speaker-oliver:not(.choice) {
+    color: #1b7431;
+    background: rgba(27, 116, 49, 0.08);
+}
+
+.choice.speaker-oliver a {
+    color: #1b7431;
+}
+
+.choice.speaker-oliver a:hover {
+    color: #0e4a1d;
+    background: rgba(27, 116, 49, 0.12);
+}
+
+p.speaker-renato {
+    color: #19579e;
+    background: rgba(25, 87, 158, 0.08);
+}
+
+p.speaker-matbutikk {
+    color: #b04610;
+    background: rgba(176, 70, 16, 0.08);
+}
+
+p.speaker-vapenhus {
+    color: #5b3aa6;
+    background: rgba(91, 58, 166, 0.08);
+}
+
+p.speaker-klesbutikk {
+    color: #9c1f61;
+    background: rgba(156, 31, 97, 0.08);
+}
+
+p.speaker-morok {
+    color: #b91c1c;
+    background: rgba(185, 28, 28, 0.09);
+    font-weight: 700;
+}
+
+p.speaker-aurora {
+    color: #8a5d00;
+    border-left-color: #c98f0d;
+    background: rgba(217, 158, 22, 0.13);
+}
+
+/* Mobile & Portrait Tablet: Map stays pinned on top, story scrolls underneath */
+@media screen and (max-width: 920px) {
+    .topBar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 16px;
+        padding: 6px 10px;
+    }
+
+    .gameLayout {
+        flex-direction: column;
+    }
+
+    .mapPanel {
+        flex: 0 0 auto;
+        max-width: 100%;
+        width: 100%;
+        padding: 8px 10px 6px;
+        border-right: none;
+        border-bottom: 1px solid #dfd3be;
+    }
+
+    .mapStage img.worldMap {
+        max-height: 29vh;
+        max-height: 29dvh;
+    }
+
+    .heroSvg {
+        width: 28px;
+        height: 33px;
+    }
+
+    .mapFooter {
+        padding-top: 4px;
+        font-size: 9pt;
+    }
+
+    .outerContainer {
+        flex: 1 1 auto;
+    }
+
+    .container {
+        padding: 16px 18px 38vh;
+    }
+
+    h1 {
+        font-size: 20pt;
+    }
+
+    .header {
+        padding-top: 0.5em;
+        padding-bottom: 1.2em;
+    }
+}
+
+/* Dark Theme */
+body.dark {
+    background: #141518;
+    color: #e6e1d6;
+}
+
+.dark .topBar {
+    background: #1b1d22;
+    border-bottom-color: #2e323b;
+}
+
+.dark .mapPanel {
+    background: #181a1f;
+    border-right-color: #2e323b;
+    border-bottom-color: #2e323b;
+}
+
+.dark .mapStage {
+    border-color: #6d5a3c;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+.dark .mapLocation {
+    color: #e8c488;
+}
+
+.dark .outerContainer {
+    background: #141518;
+}
+
+.dark h1 {
+    color: #f3ead8;
+}
+
+.dark h2 {
+    color: #968c7c;
+}
+
+.dark .namePrompt {
+    background: #1d2027;
+    border-color: #493f2f;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.dark .namePromptLabel {
+    color: #f3ead8;
+}
+
+.dark .nameInput {
+    background: #13151a;
+    border-color: #5b4d38;
+    color: #f3ead8;
+}
+
+.dark .nameInput:focus {
+    border-color: #e5a235;
+    box-shadow: 0 0 0 3px rgba(229, 162, 53, 0.2);
+}
+
+.dark .nameSubmitBtn {
+    background: #c98821;
+    color: #141518;
+}
+
+.dark .nameSubmitBtn:hover {
+    background: #e5a235;
+}
+
+.dark p {
+    color: #dcd6ca;
+}
+
+.dark a {
+    color: #e5a235;
+}
+
+.dark a:hover {
+    color: #ffd07a;
+}
+
+.dark .choice a:hover {
+    background: rgba(229, 162, 53, 0.14);
+}
+
+.dark .unclickable {
+    color: #8f806a;
+}
+
+.dark .turnDividerLine {
+    background: #353028;
+}
+
+.dark .turnDivider.current .turnDividerLine {
+    background: linear-gradient(90deg, rgba(229, 162, 53, 0.12), #d9972e, rgba(229, 162, 53, 0.12));
+}
+
+.dark .turnDividerBadge {
+    background: #1f1d19;
+    border-color: #4a4030;
+    color: #a6957a;
+}
+
+.dark .turnDivider.current .turnDividerBadge {
+    background: #2b2315;
+    border-color: #e5a235;
+    color: #ffd482;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.dark strong,
+.dark .end {
+    color: #ffffff;
+}
+
+.dark #controls [disabled] {
+    color: #4f5461;
+}
+
+.dark p.speaker-oliver:not(.choice) {
+    color: #5fd67b;
+    background: rgba(95, 214, 123, 0.11);
+}
+
+.dark .choice.speaker-oliver a {
+    color: #5fd67b;
+}
+
+.dark .choice.speaker-oliver a:hover {
+    color: #95eba9;
+    background: rgba(95, 214, 123, 0.15);
+}
+
+.dark p.speaker-renato {
+    color: #70b7ff;
+    background: rgba(112, 183, 255, 0.11);
+}
+
+.dark p.speaker-matbutikk {
+    color: #f79d65;
+    background: rgba(247, 157, 101, 0.11);
+}
+
+.dark p.speaker-vapenhus {
+    color: #bda2ff;
+    background: rgba(189, 162, 255, 0.11);
+}
+
+.dark p.speaker-klesbutikk {
+    color: #f482bc;
+    background: rgba(244, 130, 188, 0.11);
+}
+
+.dark p.speaker-morok {
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.13);
+}
+
+.dark p.speaker-aurora {
+    color: #ffd95e;
+    border-left-color: #ffd95e;
+    background: rgba(255, 217, 94, 0.13);
+}
