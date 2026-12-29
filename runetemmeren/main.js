@@ -19,7 +19,7 @@
         bymarka:      { x: 13.5, y: 46.5, label: "Bymarka" },
         jonsvannet:   { x: 85.0, y: 72.0, label: "Jonsvannet" },
         munkholmen:   { x: 41.5, y: 21.0, label: "Munkholmen" },
-        langvannet:   { x: 44.5, y: 81.5, label: "Langvannet (Ler)" },
+        langvannet:   { x: 44.5, y: 81.5, label: "Langvannet" },
         vassfjellet:  { x: 17.5, y: 76.5, label: "Vassfjellet" },
         nidarosdomen: { x: 58.0, y: 63.0, label: "Nidarosdomen" }
     };
@@ -115,7 +115,7 @@
         formEl.innerHTML =
             '<label class="namePromptLabel" for="hero-name-input">Hva heter dagens runetemmer?</label>' +
             '<div class="namePromptRow">' +
-                '<input id="hero-name-input" class="nameInput" type="text" maxlength="26" placeholder="Skriv navnet ditt (f.eks. Oliver) ..." autocomplete="off" />' +
+                '<input id="hero-name-input" class="nameInput" type="text" maxlength="26" placeholder="Skriv navnet ditt ..." autocomplete="off" />' +
                 '<button type="submit" class="nameSubmitBtn">Start eventyret!</button>' +
             '</div>';
 

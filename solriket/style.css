@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,600,700|Quattrocento:700');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Open+Sans:wght@400;600;700&family=Quattrocento:wght@700&display=swap');
 
 *,
 *::before,
@@ -15,7 +15,7 @@ body {
 }
 
 body {
-    font-family: 'Open Sans', sans-serif, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji';
+    font-family: 'Open Sans', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-weight: 400;
     background: #faf6ee;
     color: #2f2a24;
@@ -270,7 +270,7 @@ h2 {
 
 .nameInput {
     flex: 1 1 190px;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Open Sans', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 13pt;
     padding: 9px 13px;
     border: 1.5px solid #bfa77f;
@@ -286,7 +286,7 @@ h2 {
 }
 
 .nameSubmitBtn {
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Open Sans', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 12.5pt;
     font-weight: 700;
     padding: 9px 18px;
@@ -314,7 +314,7 @@ p {
 a {
     font-weight: 700;
     color: #a86818;
-    font-family: sans-serif, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji';
+    font-family: 'Open Sans', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     text-decoration: none;
 }
 
@@ -399,7 +399,7 @@ img {
 .turnDividerBadge {
     flex: 0 1 auto;
     max-width: 82%;
-    font-family: 'Open Sans', sans-serif;
+    font-family: 'Open Sans', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 9.5pt;
     font-weight: 700;
     padding: 3px 12px;

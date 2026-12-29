@@ -97,7 +97,7 @@
         formEl.innerHTML =
             '<label class="namePromptLabel" for="hero-name-input">Hva heter eventyrhelten i dag?</label>' +
             '<div class="namePromptRow">' +
-                '<input id="hero-name-input" class="nameInput" type="text" maxlength="26" placeholder="Skriv navnet ditt (f.eks. Theo) ..." autocomplete="off" />' +
+                '<input id="hero-name-input" class="nameInput" type="text" maxlength="26" placeholder="Skriv navnet ditt ..." autocomplete="off" />' +
                 '<button type="submit" class="nameSubmitBtn">Start eventyret!</button>' +
             '</div>';
 

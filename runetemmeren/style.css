@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Color+Emoji&family=Nunito:wght@500;700;800&display=swap');
 
 *,
 *::before,
@@ -15,7 +15,7 @@ body {
 }
 
 body {
-    font-family: 'Nunito', sans-serif, 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji';
+    font-family: 'Nunito', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-weight: 500;
     background: #f4f9fd;
     color: #1e2d3d;
@@ -44,7 +44,7 @@ body {
 
 .written-in-ink {
     font-size: 8.8pt;
-    font-family: 'Fredoka', sans-serif;
+    font-family: 'Fredoka', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-weight: 600;
     margin: 0;
     letter-spacing: 0.04em;
@@ -164,7 +164,7 @@ body {
 }
 
 .invPill {
-    font-family: 'Fredoka', sans-serif;
+    font-family: 'Fredoka', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 8.8pt;
     font-weight: 600;
     color: #163a59;
@@ -355,7 +355,7 @@ body {
     border: 2px dashed #aacbe6;
     box-shadow: none;
     color: #6788a3;
-    font-family: 'Fredoka', sans-serif;
+    font-family: 'Fredoka', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 8.8pt;
 }
 
@@ -403,7 +403,7 @@ body {
 }
 
 .runeName {
-    font-family: 'Fredoka', sans-serif;
+    font-family: 'Fredoka', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 9.4pt;
     font-weight: 600;
     color: #103759;
@@ -497,7 +497,7 @@ body {
 h1,
 h2 {
     text-align: center;
-    font-family: 'Fredoka', sans-serif;
+    font-family: 'Fredoka', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     margin: 0;
     padding: 0;
 }
@@ -533,7 +533,7 @@ h2 {
 
 .namePromptLabel {
     display: block;
-    font-family: 'Fredoka', sans-serif;
+    font-family: 'Fredoka', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 15pt;
     font-weight: 600;
     color: #0e4f82;
@@ -549,7 +549,7 @@ h2 {
 
 .nameInput {
     flex: 1 1 190px;
-    font-family: 'Nunito', sans-serif;
+    font-family: 'Nunito', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 13.5pt;
     font-weight: 700;
     padding: 9px 14px;
@@ -566,7 +566,7 @@ h2 {
 }
 
 .nameSubmitBtn {
-    font-family: 'Fredoka', sans-serif;
+    font-family: 'Fredoka', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 13pt;
     font-weight: 600;
     padding: 9px 18px;
@@ -654,7 +654,7 @@ strong {
 .turnDividerBadge {
     flex: 0 1 auto;
     max-width: 84%;
-    font-family: 'Fredoka', sans-serif;
+    font-family: 'Fredoka', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 10pt;
     font-weight: 600;
     padding: 4px 13px;
@@ -686,7 +686,7 @@ strong {
 
 .choice a,
 .choice span {
-    font-family: 'Fredoka', sans-serif;
+    font-family: 'Fredoka', 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;
     font-size: 13pt;
     font-weight: 600;
     display: inline-block;
